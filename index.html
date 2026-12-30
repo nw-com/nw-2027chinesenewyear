@@ -977,18 +977,12 @@
     try { return introVideo.play(); } catch (e) { return null; }
   }
 
-  // 播放目前這段；被瀏覽器擋下自動播放時改靜音重試，仍失敗才顯示播放按鈕
-  function playCurrent(muteRetry) {
-    var onFail = function () {
-      if (!muteRetry) { showPlayBtn(); return; }
-      introVideo.muted = true;
-      var p2 = playVideo();
-      if (p2 && p2.catch) p2.catch(showPlayBtn);
-      else if (!p2) showPlayBtn();
-    };
+  // 播放目前這段（保持有聲）；被瀏覽器擋下自動播放時顯示播放按鈕，點了再以有聲播放
+  function playCurrent() {
+    introVideo.muted = false;
     var p = playVideo();
-    if (p && p.catch) p.catch(onFail);
-    else if (!p) onFail();
+    if (p && p.catch) p.catch(showPlayBtn);
+    else if (!p) showPlayBtn();
   }
 
   // 換到下一段；全部都播完就淡入封面
@@ -998,7 +992,7 @@
     if (introIdx >= introSrcs.length) { revealCover(); return; }
     introVideo.src = introSrcs[introIdx];
     introVideo.load();
-    playCurrent(true);
+    playCurrent();
   }
 
   introVideo.addEventListener("ended", nextIntro);   // 播完一次 → 接下一段
@@ -1011,7 +1005,7 @@
   });
 
   // 開場：先播第一段（v-00）
-  playCurrent(true);
+  playCurrent();
 
   /* 火柴棒狀態 */
   var ignited = false;      // 鞭炮已點燃（流程結束）
@@ -1138,7 +1132,7 @@
       celebrate(4, cx, cy);
 
       setTimeout(function () {
-        window.location.href = "2027.html";   // 動畫結束後導向賀卡頁
+        window.location.href = "2027.html" + location.search;   // 帶上分享參數，動畫結束後導向賀卡頁
       }, 700);
     }, 900);
   }

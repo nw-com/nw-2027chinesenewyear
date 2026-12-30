@@ -703,7 +703,7 @@
     </footer>
 
     <!-- 頁尾分頁導覽列 -->
-    <nav id="footerNav" class="mt-4 shrink-0 rounded-2xl border border-amber-300/35 bg-red-950/70 p-1.5 backdrop-blur-sm shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+    <nav id="footerNav" class="mt-2 shrink-0 rounded-2xl border border-amber-300/35 bg-red-950/70 p-1.5 backdrop-blur-sm shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
       <div class="grid grid-cols-5 gap-1">
         <button type="button" class="footer-tab active" data-tab="card">
           <span class="footer-tab-icon">💌</span>
@@ -729,10 +729,10 @@
     </nav>
 
     <!-- 頁尾插圖 -->
-    <div class="mt-3 shrink-0 flex justify-center">
+    <div class="mt-1 shrink-0 flex justify-center">
       <img src="p-02.png" alt="2027 農曆新年金羊賀歲插圖" class="h-10 w-auto rounded-lg select-none pointer-events-none" draggable="false" />
     </div>
-    <p class="mt-1 shrink-0 text-center text-[11px] text-amber-200/60 tracking-widest">西北保全</p>
+    <p class="mt-0.5 shrink-0 text-center text-[11px] text-amber-200/60 tracking-widest">西北保全</p>
   </main>
 
   <!-- ======================== 3. 客製化署名彈窗 ======================== -->
@@ -1234,6 +1234,21 @@
     const inputSender = document.getElementById('inputSender');
     const inputMessage = document.getElementById('inputMessage');
 
+    // 讀取分享參數（好友從 index.html 點進來時帶入的收件人 / 寄件人）
+    (function applyShareParams() {
+      const p = new URLSearchParams(location.search);
+      const to = (p.get('to') || '').trim().slice(0, 20);
+      const from = (p.get('from') || p.get('name') || '').trim().slice(0, 20);
+      if (to) {
+        cardRecipient = to;
+        if (displayRecipient) displayRecipient.textContent = '給' + to;
+      }
+      if (from) {
+        cardSender = from;
+        if (displaySender) displaySender.textContent = from;
+      }
+    })();
+
     // 產生 8 張立體翻牌好運籤
     function renderFortuneGrid() {
       fortuneGrid.innerHTML = '';
@@ -1587,15 +1602,20 @@
       url.searchParams.set('to', newRecipient);
       url.searchParams.set('from', newSender);
       const shareText = `🧧 2027 農曆新年快樂｜金羊賀歲\n給 ${newRecipient} 的新年驚喜，點開看看吧 👇`;
+      const full = shareText + '\n' + url.toString();
 
+      // 1) 一律複製連結，方便手動貼到任何聊天室
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full)
+          .then(() => showToast('連結已複製，也可選擇下方 App 分享 📲'))
+          .catch(() => {});
+      }
+
+      // 2) 同時叫出裝置系統的分享選項（LINE、Messenger 等社群 App）
       if (navigator.share) {
         navigator.share({ title: '2027 新年賀卡 🧧', text: shareText, url: url.toString() })
           .catch(() => {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText + '\n' + url.toString())
-          .then(() => showToast('分享連結已複製，快貼給朋友吧 🔗'))
-          .catch(() => showToast('請手動複製網址分享 🙏'));
-      } else {
+      } else if (!(navigator.clipboard && navigator.clipboard.writeText)) {
         showToast('請手動複製網址分享 🙏');
       }
 
