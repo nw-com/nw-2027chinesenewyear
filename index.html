@@ -6,6 +6,24 @@
 <meta name="theme-color" content="#7a0f08">
 <meta name="description" content="我為你準備了一份新年驚喜 🧧 點燃火柴，把鞭炮點響吧 👇">
 <title>我為你準備了一份新年驚喜 🧧</title>
+
+<!-- 分享連結預覽（各大社群平台／聊天室顯示 p-01.jpg） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="我為你準備了一份新年驚喜 🧧">
+<meta property="og:description" content="點燃火柴，把鞭炮點響吧 👇">
+<meta property="og:image" content="p-01.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="p-01.jpg">
+<script>
+  // 將 og:image 轉為絕對網址，提升各平台預覽圖抓取成功率
+  try {
+    var ogAbs = new URL('p-01.jpg', location.href).toString();
+    document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
+      .forEach(function (m) { m.setAttribute('content', ogAbs); });
+  } catch (e) {}
+</script>
 <style>
   *,
   *::before,
@@ -735,16 +753,23 @@
 (function () {
   "use strict";
 
-  /* ---------- 參數：寄件人名字 ---------- */
+  /* ---------- 參數：收件人 / 寄件人名字 ---------- */
   var params = new URLSearchParams(location.search);
-  var sender = (params.get("name") || "").trim().slice(0, 12);
+  var to = (params.get("to") || "").trim().slice(0, 20);                       // 收件人（給）
+  var from = (params.get("from") || params.get("name") || "").trim().slice(0, 20); // 寄件人（來自）
 
   var coverLead = document.getElementById("coverLead");
   var signLine = document.getElementById("signLine");
 
-  if (sender) {
-    coverLead.innerHTML = "<b>" + escapeHtml(sender) + "</b> 為你準備了一份新年驚喜 🧧";
-    signLine.textContent = "—— 來自 " + sender + " 的祝福 ——";
+  // 收件人顯示於封面提示
+  if (to) {
+    coverLead.innerHTML = "給 <b>" + escapeHtml(to) + "</b>：我為你準備了一份新年驚喜 🧧";
+  } else if (from) {
+    coverLead.innerHTML = "<b>" + escapeHtml(from) + "</b> 為你準備了一份新年驚喜 🧧";
+  }
+  // 寄件人顯示於署名
+  if (from) {
+    signLine.textContent = "—— 來自 " + from + " 的祝福 ——";
   }
 
   function escapeHtml(s) {
