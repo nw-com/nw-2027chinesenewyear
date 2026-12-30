@@ -448,10 +448,10 @@
   <!-- 全螢幕動態畫布（煙火、金粉、天燈、金幣紙花） -->
   <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
-  <!-- 音效開關（開場動畫結束後仍保留，持續控制背景音效） -->
+  <!-- 背景音樂開關（開場動畫結束後仍保留，持續控制 m-01.mp3） -->
   <button id="soundToggleBtn" type="button" class="fixed top-4 left-4 z-[55] inline-flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-red-950/75 px-3.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-red-900/80 active:scale-95 transition cursor-pointer backdrop-blur-sm">
     <span id="soundIcon">🔊</span>
-    <span id="soundText">音效已開啟</span>
+    <span id="soundText">音樂已開啟</span>
   </button>
 
   <!-- ======================== 0. 10秒電影級開場動畫舞台 ======================== -->
@@ -846,7 +846,7 @@
     已更新賀卡署名 ✨
   </div>
 
-  <!-- 背景音效（資料夾內 m-01.mp3），起始音量為原音量 10% -->
+  <!-- 背景音樂（資料夾內 m-01.mp3，循環播放），起始音量為原音量 10% -->
   <audio id="bgm" src="m-01.mp3" loop preload="auto"></audio>
 
   <!-- 重播開場影片層（依序播放 v-00 → v-01） -->
@@ -912,98 +912,23 @@
     ];
 
     /* ================================================================
-       Web Audio API 喜慶音效合成器（免外部音檔）
+       背景音樂：開啟頁面時循環播放 m-01.mp3
        ================================================================ */
-    let audioCtx = null;
     let soundEnabled = true;
 
-    // 背景音效（資料夾內 m-01.mp3），起始音量為原音量 10%
+    // 背景音樂（資料夾內 m-01.mp3），起始音量為原音量 10%
     const bgm = document.getElementById('bgm');
     if (bgm) bgm.volume = 0.1;
 
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    // 喜慶鑼鼓聲
-    function playGong() {
-      if (!soundEnabled) return;
-      const ac = ensureAudioContext();
-      if (!ac) return;
-      const now = ac.currentTime;
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.exponentialRampToValueAtTime(65, now + 0.9);
-      gain.gain.setValueAtTime(0.28, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
-      osc.connect(gain);
-      gain.connect(ac.destination);
-      osc.start(now);
-      osc.stop(now + 1.15);
-    }
-
-    // 鞭炮劈啪聲 / 煙火綻放聲
-    function playCrackleBurst(count = 6) {
-      if (!soundEnabled) return;
-      const ac = ensureAudioContext();
-      if (!ac) return;
-      for (let i = 0; i < count; i++) {
-        const delay = Math.random() * 0.45;
-        const start = ac.currentTime + delay;
-        const bufferSize = Math.floor(ac.sampleRate * 0.05);
-        const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let j = 0; j < bufferSize; j++) {
-          data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.28));
-        }
-        const src = ac.createBufferSource();
-        src.buffer = buffer;
-        const gain = ac.createGain();
-        gain.gain.setValueAtTime(0.16, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.05);
-        src.connect(gain);
-        gain.connect(ac.destination);
-        src.start(start);
-      }
-    }
-
-    // 新春五聲音階喜氣旋律
-    function playPentatonicNote(freq, duration = 0.28, vol = 0.08) {
-      if (!soundEnabled) return;
-      const ac = ensureAudioContext();
-      if (!ac) return;
-      const now = ac.currentTime;
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
-      gain.connect(ac.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
-
-    function startIntroMelody() {
-      // 播放資料夾內的背景音效 m-01.mp3
-      if (!bgm) return;
+    // 播放背景音樂（循環）
+    function playBgm() {
+      if (!bgm || !soundEnabled) return;
       const p = bgm.play();
       if (p && p.catch) p.catch(() => {});
     }
 
-    function stopIntroMelody() {
+    // 暫停背景音樂
+    function pauseBgm() {
       if (!bgm) return;
       try { bgm.pause(); } catch (e) {}
     }
@@ -1333,10 +1258,20 @@
       }
     })();
 
-    // 產生 8 張立體翻牌好運籤
+    // 從 8 組好運籤中隨機抽出指定組數
+    function pickRandomFortunes(count) {
+      const pool = FORTUNES.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
+
+    // 產生 6 張立體翻牌好運籤（由 8 組隨機選 6 組顯示）
     function renderFortuneGrid() {
       fortuneGrid.innerHTML = '';
-      FORTUNES.forEach((f, idx) => {
+      pickRandomFortunes(6).forEach((f, idx) => {
         const card = document.createElement('div');
         card.className = 'flip-card';
         card.innerHTML = `
@@ -1364,7 +1299,6 @@
           if (isOpening) {
             const rect = card.getBoundingClientRect();
             spawnBurstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
-            playPentatonicNote(783.99, 0.25, 0.08);
           }
         });
         fortuneGrid.appendChild(card);
@@ -1372,11 +1306,7 @@
     }
 
     resetCardsBtn.addEventListener('click', () => {
-      // 洗牌後重新排序，再重繪（全部蓋回）
-      for (let i = FORTUNES.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [FORTUNES[i], FORTUNES[j]] = [FORTUNES[j], FORTUNES[i]];
-      }
+      // 重新隨機抽 6 組並重繪（全部蓋回）
       renderFortuneGrid();
       fitActivePanel();
     });
@@ -1396,24 +1326,20 @@
 
       if (idx === 0) {
         // 序幕：點亮與微光
-        playGong();
         spawnFirework(cw * 0.5, ch * 0.35, 0.7);
       } else if (idx === 1) {
         // 高潮：萬發煙火與天燈
-        playCrackleBurst(10);
         spawnFirework(cw * 0.25, ch * 0.3, 1.1);
         setTimeout(() => spawnFirework(cw * 0.75, ch * 0.28, 1.15), 280);
         setTimeout(() => spawnFirework(cw * 0.5, ch * 0.2, 1.25), 600);
         setTimeout(() => spawnFirework(cw * 0.32, ch * 0.42, 0.95), 950);
       } else if (idx === 2) {
         // 祝福：舞獅金幣雨
-        playGong();
         spawnBurstConfetti(cw * 0.5, ch * 0.15, 70);
         setTimeout(() => spawnBurstConfetti(cw * 0.25, ch * 0.25, 45), 400);
         setTimeout(() => spawnBurstConfetti(cw * 0.75, ch * 0.25, 45), 650);
       } else if (idx === 3) {
         // 轉場：金光開啟驚喜
-        playCrackleBurst(5);
         spawnFirework(cw * 0.5, ch * 0.45, 1.1);
       }
     }
@@ -1423,7 +1349,7 @@
         clearInterval(introInterval);
         introInterval = null;
       }
-      // 開場動畫播畢後，m-01.mp3 持續循環播放（不停止音效）
+      // 開場動畫播畢後，m-01.mp3 持續循環播放（不停止背景音樂）
       introStage.classList.add('intro-fade-out');
       setTimeout(() => {
         introStage.classList.add('hidden');
@@ -1438,7 +1364,7 @@
       introProgressBar.style.width = '0%';
       introTimer.textContent = '00 / 10s';
       setActiveScene(0);
-      if (soundEnabled) startIntroMelody();
+      playBgm();
 
       introInterval = setInterval(() => {
         const elapsed = performance.now() - introStartTime;
@@ -1458,26 +1384,23 @@
     soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       if (soundEnabled) {
-        ensureAudioContext();
         soundIcon.textContent = '🔊';
-        soundText.textContent = '音效已開啟';
-        playGong();
-        startIntroMelody();
+        soundText.textContent = '音樂已開啟';
+        playBgm();
       } else {
         soundIcon.textContent = '🔇';
-        soundText.textContent = '點擊開啟音效';
-        stopIntroMelody();
+        soundText.textContent = '點擊開啟音樂';
+        pauseBgm();
       }
     });
 
     skipIntroBtn.addEventListener('click', finishIntro);
     replayIntroTopBtn.addEventListener('click', startIntro);
 
-    // 瀏覽器阻擋自動播放時，於首次使用者互動後補播放背景音效
+    // 瀏覽器阻擋自動播放時，於首次使用者互動後補播放背景音樂
     document.addEventListener('pointerdown', function resumeBgm() {
       if (soundEnabled && bgm && bgm.paused) {
-        const p = bgm.play();
-        if (p && p.catch) p.catch(() => {});
+        playBgm();
       }
       document.removeEventListener('pointerdown', resumeBgm);
     });
@@ -1544,27 +1467,14 @@
       fitActivePanel();
     }
 
-    // 開啟音效（點擊鞭炮時，若尚未開啟則自動開啟）
-    function enableSound() {
-      soundEnabled = true;
-      ensureAudioContext();
-      soundIcon.textContent = '🔊';
-      soundText.textContent = '音效已開啟';
-    }
-
-    // 鞭炮特效：劈啪聲＋連發煙火＋金幣紙花
+    // 鞭炮特效：連發煙火＋金幣紙花
     function playFirecracker() {
-      if (!soundEnabled) enableSound();
-      playCrackleBurst(14);
-      playGong();
       spawnBurstConfetti(cw * 0.5, ch * 0.78, 80);
       spawnFirework(cw * 0.2, ch * 0.32, 1.1);
       setTimeout(() => spawnFirework(cw * 0.8, ch * 0.26, 1.15), 200);
       setTimeout(() => spawnFirework(cw * 0.5, ch * 0.2, 1.25), 420);
-      setTimeout(() => playCrackleBurst(12), 620);
       setTimeout(() => spawnFirework(cw * 0.32, ch * 0.4, 1.0), 640);
       setTimeout(() => spawnFirework(cw * 0.7, ch * 0.42, 1.0), 880);
-      setTimeout(() => playCrackleBurst(10), 1200);
     }
 
     // 重播開場影片：依序播放 v-00 → v-01，播畢淡出
@@ -1652,9 +1562,6 @@
       const rect = openEnvelopeBtn.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-
-      playGong();
-      playCrackleBurst(8);
 
       // 連續煙火與金幣噴發
       spawnBurstConfetti(cx, cy, 80);
