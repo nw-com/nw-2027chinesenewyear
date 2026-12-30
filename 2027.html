@@ -912,7 +912,7 @@
     ];
 
     /* ================================================================
-       背景音樂：開啟頁面時循環播放 m-01.mp3
+       音效系統：背景音樂（m-01.mp3）與鞭炮音效
        ================================================================ */
     let soundEnabled = true;
 
@@ -920,17 +920,105 @@
     const bgm = document.getElementById('bgm');
     if (bgm) bgm.volume = 0.1;
 
-    // 播放背景音樂（循環）
+    // 播放背景音樂（循環）；若被瀏覽器自動播放政策阻擋，改以「靜音播放」讓時間軸
+    // 與開場動畫保持同步，待首次使用者互動再解除靜音，達成開啟即同步播放
     function playBgm() {
       if (!bgm || !soundEnabled) return;
+      bgm.muted = false;
       const p = bgm.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) {
+        p.catch(() => {
+          bgm.muted = true;
+          const p2 = bgm.play();
+          if (p2 && p2.catch) p2.catch(() => {});
+        });
+      }
     }
 
     // 暫停背景音樂
     function pauseBgm() {
       if (!bgm) return;
       try { bgm.pause(); } catch (e) {}
+    }
+
+    // 首次使用者互動：解除靜音，讓 m-01.mp3 立即有聲並持續與畫面同步
+    function resumeBgm() {
+      if (!bgm) return;
+      if (bgm.muted) bgm.muted = false;
+      if (soundEnabled && bgm.paused) playBgm();
+    }
+
+    /* ---------- 鞭炮音效：以 Web Audio 合成連續劈啪聲（不需額外音檔） ---------- */
+    let sfxCtx = null;
+    let sfxNoise = null;
+    let lastCrackleAt = 0;
+
+    function getSfxCtx() {
+      if (!sfxCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        sfxCtx = new AC();
+      }
+      if (sfxCtx.state === 'suspended') {
+        try { sfxCtx.resume(); } catch (e) {}
+      }
+      return sfxCtx;
+    }
+
+    function getNoiseBuffer(actx) {
+      if (sfxNoise && sfxNoise.sampleRate === actx.sampleRate) return sfxNoise;
+      const len = Math.floor(actx.sampleRate * 0.5);
+      const buf = actx.createBuffer(1, len, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      sfxNoise = buf;
+      return buf;
+    }
+
+    // 播放鞭炮劈啪音效
+    function playFirecrackerSound() {
+      if (!soundEnabled) return;
+      const actx = getSfxCtx();
+      if (!actx) return;
+      const now = actx.currentTime;
+      // 短時間內連續點擊不重複堆疊，避免音效糊成一團
+      if (now - lastCrackleAt < 0.18) return;
+      lastCrackleAt = now;
+
+      // 開場低頻爆裂
+      const boomOsc = actx.createOscillator();
+      const boomGain = actx.createGain();
+      boomOsc.type = 'triangle';
+      boomOsc.frequency.setValueAtTime(150, now);
+      boomOsc.frequency.exponentialRampToValueAtTime(45, now + 0.2);
+      boomGain.gain.setValueAtTime(0.0001, now);
+      boomGain.gain.exponentialRampToValueAtTime(0.5, now + 0.01);
+      boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+      boomOsc.connect(boomGain).connect(actx.destination);
+      boomOsc.start(now);
+      boomOsc.stop(now + 0.42);
+
+      // 連續劈啪聲（隨機時間點的高頻噪音短爆）
+      const noise = getNoiseBuffer(actx);
+      const count = 46;
+      for (let i = 0; i < count; i++) {
+        const t = now + Math.random() * 1.6;
+        const dur = 0.03 + Math.random() * 0.05;
+        const src = actx.createBufferSource();
+        src.buffer = noise;
+        src.playbackRate.value = 0.9 + Math.random() * 0.8;
+        const hp = actx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 900 + Math.random() * 2600;
+        const g = actx.createGain();
+        const peak = 0.18 + Math.random() * 0.32;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(hp).connect(g).connect(actx.destination);
+        src.start(t, Math.random() * 0.4);
+        src.stop(t + dur + 0.02);
+      }
     }
 
     /* ================================================================
@@ -1397,13 +1485,15 @@
     skipIntroBtn.addEventListener('click', finishIntro);
     replayIntroTopBtn.addEventListener('click', startIntro);
 
-    // 瀏覽器阻擋自動播放時，於首次使用者互動後補播放背景音樂
-    document.addEventListener('pointerdown', function resumeBgm() {
-      if (soundEnabled && bgm && bgm.paused) {
-        playBgm();
-      }
-      document.removeEventListener('pointerdown', resumeBgm);
-    });
+    // 瀏覽器阻擋自動播放時，於首次使用者互動（點擊／觸碰／按鍵）立即開啟背景音樂
+    (function bindFirstGesture() {
+      const events = ['pointerdown', 'touchstart', 'mousedown', 'keydown'];
+      const onFirstGesture = () => {
+        events.forEach((evt) => document.removeEventListener(evt, onFirstGesture));
+        resumeBgm();
+      };
+      events.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true }));
+    })();
 
     /* ================================================================
        頁尾分頁：賀卡 / 抽籤 / 鞭炮 / 分享 / 重播
@@ -1467,8 +1557,9 @@
       fitActivePanel();
     }
 
-    // 鞭炮特效：連發煙火＋金幣紙花
+    // 鞭炮特效：連發煙火＋金幣紙花＋鞭炮音效
     function playFirecracker() {
+      playFirecrackerSound();
       spawnBurstConfetti(cw * 0.5, ch * 0.78, 80);
       spawnFirework(cw * 0.2, ch * 0.32, 1.1);
       setTimeout(() => spawnFirework(cw * 0.8, ch * 0.26, 1.15), 200);
@@ -1582,12 +1673,13 @@
       }, 480);
     });
 
-    // 點擊空白處放煙火
+    // 點擊空白處放煙火（同時播放鞭炮音效）
     document.addEventListener('click', (e) => {
       if (!cardIsVisible) return;
       if (e.target.closest('button') || e.target.closest('.flip-card') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('#customModal > div') || e.target.closest('#shareModal') || e.target.closest('#footerNav') || e.target.closest('#videoOverlay')) {
         return;
       }
+      playFirecrackerSound();
       spawnFirework(e.clientX, e.clientY, 1.0);
     });
 
