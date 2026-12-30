@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 農曆新年快樂｜金羊賀歲驚喜賀卡</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red-deep: #3d0404;
+      --red-primary: #8b0000;
+      --red-bright: #b22222;
+      --gold-bright: #ffd700;
+      --gold-mid: #d4af37;
+      --gold-soft: #f5d061;
+      --cream: #fff8e7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(185, 28, 28, 0.55) 0%, rgba(105, 8, 8, 0.92) 50%, #2a0202 100%);
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 細緻金色暗紋背景 */
+    .bg-pattern {
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+        radial-gradient(rgba(255, 215, 0, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* 燙金文字效果 */
+    .gold-text {
+      background: linear-gradient(135deg, #fff3b0 0%, #ffd700 32%, #d4af37 68%, #fff1a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.25));
+    }
+
+    /* 金邊玻璃質感卡片 */
+    .festive-card {
+      background: linear-gradient(160deg, rgba(112, 10, 10, 0.88) 0%, rgba(68, 5, 5, 0.94) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.48),
+        inset 0 0 24px rgba(255, 215, 0, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    /* 紅包按鈕呼吸發光與微晃動畫 */
+    @keyframes floatSwing {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg) scale(1.03);
+      }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.14);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .envelope-wrap {
+      animation: floatSwing 3.4s ease-in-out infinite;
+    }
+
+    .envelope-halo {
+      animation: pulseHalo 2.6s ease-in-out infinite;
+    }
+
+    .bounce-arrow {
+      display: inline-block;
+      animation: bounceArrow 1.4s ease-in-out infinite;
+    }
+
+    /* 紅包點擊開啟放大淡出 */
+    .reveal-exit {
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    /* 賀卡主畫面入場 */
+    .card-stage {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-stage.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 幸運籤翻牌動畫 */
+    .fortune-perspective {
+      perspective: 1000px;
+    }
+
+    .fortune-inner {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fortune-inner.flipping {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    /* 燈籠微晃 */
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .lantern-left {
+      transform-origin: top center;
+      animation: lanternSway 4.2s ease-in-out infinite;
+    }
+    .lantern-right {
+      transform-origin: top center;
+      animation: lanternSway 4.6s ease-in-out infinite reverse;
+    }
+
+    /* 隱藏捲軸但保留滾動 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ========== 10 秒電影級開場動畫樣式 ========== */
+    #introStage {
+      background: radial-gradient(circle at 50% 35%, #5c0909 0%, #2a0303 65%, #120101 100%);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #introStage.intro-fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .intro-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.92) translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .intro-scene.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    @keyframes scrollExpand {
+      0% { transform: scaleX(0.08); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .scroll-banner {
+      transform-origin: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .intro-scene.active .scroll-banner {
+      animation: scrollExpand 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .spotlight-ring {
+      animation: spotlightPulse 1.6s ease-in-out infinite;
+    }
+
+    /* 8 張立體翻牌好運籤 */
+    .flip-card {
+      perspective: 900px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 122px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      text-align: center;
+    }
+    .flip-back {
+      background: linear-gradient(155deg, #c62828 0%, #8b0000 100%);
+      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(255, 215, 0, 0.15);
+    }
+    .flip-front {
+      background: linear-gradient(155deg, #fff8e7 0%, #fcebb6 100%);
+      border: 1.5px solid #d4af37;
+      color: #6b0a0a;
+      transform: rotateY(180deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-pattern relative min-h-screen flex flex-col items-center justify-center selection:bg-yellow-500/30">
+
+  <!-- 全螢幕動態畫布（煙火、金粉、天燈、金幣紙花） -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- ======================== 0. 10秒電影級開場動畫舞台 ======================== -->
+  <section id="introStage" class="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden">
+    <!-- 頂部進度條與控制按鈕 -->
+    <div class="relative z-20 w-full px-4 pt-4">
+      <!-- 10 秒紅金進度條 -->
+      <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden shadow-inner">
+        <div id="introProgressBar" class="h-full w-0 bg-gradient-to-r from-red-500 via-amber-400 to-yellow-200 transition-[width] duration-100 ease-linear"></div>
+      </div>
+
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <!-- 音效開關按鈕 -->
+        <button id="soundToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-red-950/75 px-3.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-red-900/80 active:scale-95 transition cursor-pointer backdrop-blur-sm">
+          <span id="soundIcon">🔇</span>
+          <span id="soundText">點擊開啟音效</span>
+        </button>
+
+        <!-- 時間提示 -->
+        <span id="introTimer" class="text-[11px] font-mono tracking-widest text-amber-200/75">00 / 10s</span>
+
+        <!-- 跳過動畫按鈕 -->
+        <button id="skipIntroBtn" type="button" class="inline-flex items-center gap-1 rounded-full border border-amber-300/50 bg-amber-500/20 px-3.5 py-1.5 text-xs font-bold text-amber-100 hover:bg-amber-500/35 active:scale-95 transition cursor-pointer backdrop-blur-sm">
+          <span>跳過動畫</span>
+          <span>⏭</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 四段分鏡畫面 -->
+    <div class="relative flex-1 w-full">
+      <!-- 分鏡 1 (0.0s – 2.5s)：序幕・紅燈籠點亮與金粉匯聚 -->
+      <div id="scene1" class="intro-scene">
+        <div class="mb-4 text-5xl sm:text-6xl drop-shadow-[0_0_24px_rgba(255,180,60,0.85)]">🏮</div>
+        <p class="text-base sm:text-lg tracking-[0.35em] text-amber-300/90 mb-3">迎春納福・燈火輝煌</p>
+        <h2 class="font-serif-tc text-4xl sm:text-6xl font-black tracking-[0.18em] gold-text leading-snug">
+          歲次丁未<br />金羊賀歲
+        </h2>
+        <div class="mt-5 h-px w-36 bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
+      </div>
+
+      <!-- 分鏡 2 (2.5s – 5.5s)：高潮・萬發煙火與天燈齊飛 -->
+      <div id="scene2" class="intro-scene">
+        <p class="text-base sm:text-lg tracking-[0.3em] text-amber-200/90 mb-2">✦ 煙火璀璨・天燈祈福 ✦</p>
+        <div class="font-serif-tc text-7xl sm:text-9xl font-black gold-text drop-shadow-[0_10px_28px_rgba(0,0,0,0.6)] leading-none">
+          2027
+        </div>
+        <div class="mt-3 font-serif-tc text-4xl sm:text-6xl font-black tracking-[0.22em] text-[#FFF8E7] drop-shadow-[0_4px_16px_rgba(255,215,0,0.6)]">
+          新春快樂
+        </div>
+      </div>
+
+      <!-- 分鏡 3 (5.5s – 8.0s)：祝福・舞獅金幣雨與春聯展開 -->
+      <div id="scene3" class="intro-scene">
+        <div class="mb-4 text-4xl sm:text-5xl">🦁 ✨ 💰</div>
+        <div class="scroll-banner w-full max-w-md rounded-xl border-2 border-amber-300 bg-gradient-to-r from-[#8b0000] via-[#b71c1c] to-[#8b0000] px-5 py-5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
+          <div class="border border-amber-300/60 rounded-lg py-3 px-2">
+            <p class="text-sm tracking-[0.35em] text-amber-200/90 mb-2">新春賀詞</p>
+            <h2 class="font-serif-tc text-2xl sm:text-4xl font-black tracking-[0.12em] gold-text">
+              萬事如意・平安喜樂<br />財源廣進
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分鏡 4 (8.0s – 10.0s)：轉場・金光閃耀開啟驚喜 -->
+      <div id="scene4" class="intro-scene">
+        <div class="relative flex items-center justify-center mb-6">
+          <div class="spotlight-ring absolute -inset-10 rounded-full bg-amber-400/35 blur-2xl"></div>
+          <div class="relative w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-br from-[#e53935] via-[#a51414] to-[#6f0808] border-2 border-amber-300 shadow-[0_18px_45px_rgba(0,0,0,0.7)] flex flex-col items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-yellow-600 border-2 border-red-950 flex items-center justify-center shadow-lg">
+              <span class="font-serif-tc text-3xl font-black text-[#6f0808]">開</span>
+            </div>
+            <span class="mt-3 text-sm tracking-widest text-amber-200 font-medium">即將揭曉</span>
+          </div>
+        </div>
+        <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold gold-text tracking-widest">
+          準備迎接你的新年驚喜
+        </h2>
+      </div>
+    </div>
+
+    <!-- 底部提示 -->
+    <div class="relative z-20 pb-5 text-center text-[11px] text-amber-200/60 tracking-widest">
+      播放完畢將自動進入互動驚喜賀卡
+    </div>
+  </section>
+
+  <!-- 頂部裝飾燈籠（手機與桌機皆適配） -->
+  <div class="fixed top-0 left-3 sm:left-8 z-20 pointer-events-none lantern-left opacity-90">
+    <svg width="46" height="82" viewBox="0 0 60 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="0" x2="30" y2="20" stroke="#FFD700" stroke-width="2.5"/>
+      <rect x="20" y="18" width="20" height="7" rx="2" fill="#D4AF37"/>
+      <ellipse cx="30" cy="52" rx="24" ry="27" fill="url(#lanternGrad)" stroke="#FFD700" stroke-width="2"/>
+      <ellipse cx="30" cy="52" rx="12" ry="27" stroke="rgba(255,215,0,0.45)" stroke-width="1.2"/>
+      <text x="30" y="59" text-anchor="middle" fill="#FFE680" font-size="18" font-family="Noto Serif TC" font-weight="700">福</text>
+      <rect x="20" y="78" width="20" height="6" rx="2" fill="#D4AF37"/>
+      <line x1="30" y1="84" x2="30" y2="108" stroke="#FFD700" stroke-width="2.5"/>
+      <circle cx="30" cy="96" r="3.5" fill="#FFD700"/>
+      <defs>
+        <radialGradient id="lanternGrad" cx="0.5" cy="0.4" r="0.6">
+          <stop offset="0%" stop-color="#E53935"/>
+          <stop offset="100%" stop-color="#8B0000"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="fixed top-0 right-3 sm:right-8 z-20 pointer-events-none lantern-right opacity-90">
+    <svg width="46" height="82" viewBox="0 0 60 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="0" x2="30" y2="20" stroke="#FFD700" stroke-width="2.5"/>
+      <rect x="20" y="18" width="20" height="7" rx="2" fill="#D4AF37"/>
+      <ellipse cx="30" cy="52" rx="24" ry="27" fill="url(#lanternGrad2)" stroke="#FFD700" stroke-width="2"/>
+      <ellipse cx="30" cy="52" rx="12" ry="27" stroke="rgba(255,215,0,0.45)" stroke-width="1.2"/>
+      <text x="30" y="59" text-anchor="middle" fill="#FFE680" font-size="18" font-family="Noto Serif TC" font-weight="700">春</text>
+      <rect x="20" y="78" width="20" height="6" rx="2" fill="#D4AF37"/>
+      <line x1="30" y1="84" x2="30" y2="108" stroke="#FFD700" stroke-width="2.5"/>
+      <circle cx="30" cy="96" r="3.5" fill="#FFD700"/>
+      <defs>
+        <radialGradient id="lanternGrad2" cx="0.5" cy="0.4" r="0.6">
+          <stop offset="0%" stop-color="#E53935"/>
+          <stop offset="100%" stop-color="#8B0000"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- ======================== 1. 初始驚喜畫面 ======================== -->
+  <section id="revealScreen" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center transition-all duration-700">
+    <!-- 右上角重播開場動畫小按鈕 -->
+    <button id="replayIntroTopBtn" type="button" class="fixed top-4 right-4 z-40 inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-red-950/70 px-3 py-1.5 text-[11px] text-amber-200 hover:bg-red-900/80 active:scale-95 transition cursor-pointer backdrop-blur-sm">
+      <span>重播開場動畫</span>
+      <span>↻</span>
+    </button>
+
+    <!-- 頂部小標 -->
+    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-red-950/60 px-4 py-1.5 text-base tracking-widest text-amber-200 shadow-lg">
+      <span>✦</span>
+      <span>2027 丁未金羊年</span>
+      <span>✦</span>
+    </div>
+
+    <!-- 引導文案 -->
+    <h1 class="font-serif-tc text-2xl sm:text-3xl font-bold tracking-wide text-[#FFF8E7] drop-shadow-md">
+      我為你準備了一份新年驚喜 🧧
+    </h1>
+    <p class="mt-3 text-base sm:text-lg text-amber-200/90 font-medium">
+      點一下領取新年驚喜 <span class="bounce-arrow">👇</span>
+    </p>
+
+    <!-- 互動紅包按鈕 -->
+    <button id="openEnvelopeBtn" aria-label="開啟新年驚喜紅包" class="relative mt-10 group cursor-pointer focus:outline-none">
+      <!-- 呼吸金光光暈 -->
+      <div class="envelope-halo absolute -inset-6 rounded-full bg-amber-400/30 blur-2xl pointer-events-none"></div>
+
+      <div class="envelope-wrap relative">
+        <svg class="w-44 h-56 sm:w-52 sm:h-64 drop-shadow-[0_18px_32px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envBody" x1="0" y1="0" x2="220" y2="280" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D32F2F"/>
+              <stop offset="50%" stop-color="#A51414"/>
+              <stop offset="100%" stop-color="#6F0808"/>
+            </linearGradient>
+            <linearGradient id="goldBorder" x1="0" y1="0" x2="220" y2="280" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0A8"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#FFE16B"/>
+            </linearGradient>
+            <linearGradient id="flapGrad" x1="110" y1="10" x2="110" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E53935"/>
+              <stop offset="100%" stop-color="#9A0F0F"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 紅包主體 -->
+          <rect x="10" y="10" width="200" height="260" rx="18" fill="url(#envBody)" stroke="url(#goldBorder)" stroke-width="4"/>
+
+          <!-- 內框細金線 -->
+          <rect x="20" y="20" width="180" height="240" rx="12" stroke="rgba(255,215,0,0.45)" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+          <!-- 上方弧形封蓋 -->
+          <path d="M12 28C12 18 20 12 28 12H192C200 12 208 18 208 28V76C162 118 58 118 12 76V28Z" fill="url(#flapGrad)" stroke="url(#goldBorder)" stroke-width="3"/>
+
+          <!-- 底部祥雲裝飾線 -->
+          <path d="M48 232C64 218 82 218 96 232C106 242 114 242 124 232C138 218 156 218 172 232" stroke="rgba(255,215,0,0.55)" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- 中央燙金圓徽「開」/「福」 -->
+          <circle cx="110" cy="116" r="36" fill="url(#goldBorder)" stroke="#7F0909" stroke-width="3"/>
+          <circle cx="110" cy="116" r="30" fill="none" stroke="#8B0000" stroke-width="1.5" opacity="0.65"/>
+          <text x="110" y="128" text-anchor="middle" fill="#7A0606" font-size="34" font-family="Noto Serif TC" font-weight="900">福</text>
+
+          <!-- 下方小字 -->
+          <text x="110" y="196" text-anchor="middle" fill="#FFE699" font-size="16" font-family="Noto Serif TC" letter-spacing="4" font-weight="700">新年快樂</text>
+          <text x="110" y="216" text-anchor="middle" fill="rgba(255,230,153,0.75)" font-size="11" font-family="Noto Sans TC" letter-spacing="2">點擊開啟驚喜</text>
+        </svg>
+      </div>
+    </button>
+
+    <p class="mt-8 text-base text-amber-100/60 tracking-widest">
+      開啟後點擊畫面空白處，可施放專屬煙火 ✨
+    </p>
+  </section>
+
+  <!-- ======================== 2. 賀卡主畫面 ======================== -->
+  <main id="cardScreen" class="card-stage relative z-20 hidden w-full max-w-md mx-auto px-4 pt-12 pb-10">
+    <!-- 主賀卡容器 -->
+    <article class="festive-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <!-- 四角燙金飾邊 -->
+      <div class="pointer-events-none absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-amber-300/70 rounded-tl-md"></div>
+      <div class="pointer-events-none absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-amber-300/70 rounded-tr-md"></div>
+      <div class="pointer-events-none absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-amber-300/70 rounded-bl-md"></div>
+      <div class="pointer-events-none absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-amber-300/70 rounded-br-md"></div>
+
+      <!-- 頂部賀歲標題 -->
+      <header class="text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/10 px-3.5 py-1 text-[11px] tracking-[0.2em] text-amber-200 mb-3">
+          <span>丙午辭歲</span>
+          <span>・</span>
+          <span>丁未迎春</span>
+        </div>
+
+        <h1 class="font-serif-tc text-3xl sm:text-4xl font-black tracking-wide leading-tight gold-text">
+          2027<br />農曆新年快樂
+        </h1>
+
+        <div class="mt-2 flex items-center justify-center gap-3 text-amber-200/95 text-sm font-serif-tc tracking-[0.25em]">
+          <span class="h-px w-6 bg-amber-300/50"></span>
+          <span>金羊賀歲・萬事如意</span>
+          <span class="h-px w-6 bg-amber-300/50"></span>
+        </div>
+      </header>
+
+      <!-- 溫馨祝福文案 -->
+      <section class="mt-6 rounded-2xl bg-red-950/55 border border-amber-300/25 p-5 text-center shadow-inner">
+        <p id="displayMessage" class="font-serif-tc text-[15px] leading-relaxed text-[#FFF8E7]/95 whitespace-pre-line">
+          新的一年，願你如金羊般溫潤篤定、福氣滿滿。
+          願平安常伴左右，好運接踵而來，
+          所有的付出都有回報，所有的期待都如願以償！
+        </p>
+      </section>
+
+      <!-- 互動抽好運籤區域 -->
+      <section class="mt-6">
+        <div class="text-center mb-3">
+          <span class="text-xs tracking-widest text-amber-200/85">✦ 新春 8 大好運籤・點擊翻牌 ✦</span>
+          <p class="text-[11px] text-amber-100/55 mt-1">翻開卡片領取你的專屬吉祥話與金光祝福</p>
+        </div>
+
+        <!-- 8 張立體翻牌網格 -->
+        <div id="fortuneGrid" class="grid grid-cols-2 sm:grid-cols-2 gap-2.5">
+          <!-- 由 JS 動態產生 8 張可翻轉好運籤 -->
+        </div>
+
+        <button id="resetCardsBtn" type="button" class="mt-3 w-full rounded-xl border border-amber-300/35 bg-red-950/55 py-2 text-xs text-amber-200/90 hover:bg-red-900/60 transition cursor-pointer">
+          🔄 全部蓋回・重新翻牌
+        </button>
+      </section>
+
+      <!-- 互動提示 -->
+      <p class="mt-5 text-center text-[11px] text-amber-100/60 tracking-wide">
+        ✨ 小提示：點擊畫面空白處，隨時施放燦爛煙火
+      </p>
+    </article>
+
+    <!-- 底部功能列 -->
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <button id="replayBtn" class="flex items-center justify-center gap-1.5 rounded-xl border border-amber-300/40 bg-red-950/75 py-3 px-3 text-sm font-medium text-amber-100 hover:bg-red-900/80 active:scale-95 transition cursor-pointer backdrop-blur-sm">
+        <span>🧧</span>
+        <span>再看一次驚喜</span>
+      </button>
+
+      <button id="customizeBtn" class="flex items-center justify-center gap-1.5 rounded-xl border border-amber-300/60 bg-amber-500/20 py-3 px-3 text-sm font-medium text-amber-200 hover:bg-amber-500/30 active:scale-95 transition cursor-pointer backdrop-blur-sm">
+        <span>✍️</span>
+        <span>製作我的賀卡</span>
+      </button>
+    </div>
+
+    <div class="mt-2.5 text-center">
+      <button id="replayIntroMainBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-red-950/55 px-4 py-1.5 text-xs text-amber-200/90 hover:bg-red-900/70 transition cursor-pointer">
+        <span>重播開場動畫</span>
+        <span>↻</span>
+      </button>
+    </div>
+
+    <footer class="mt-4 text-center text-[11px] text-amber-200/45 tracking-widest">
+      祝您 2027 歲次丁未・闔家安康・大吉大利
+    </footer>
+  </main>
+
+  <!-- ======================== 3. 客製化署名彈窗 ======================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 px-4 backdrop-blur-sm">
+    <div class="festive-card w-full max-w-sm rounded-2xl p-6 relative animate-[fadeIn_0.2s_ease]">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif-tc text-xl font-bold gold-text">客製化賀卡署名</h2>
+        <button id="closeModalBtn" class="text-amber-200/80 hover:text-white text-xl leading-none px-2 py-1 cursor-pointer" aria-label="關閉">✕</button>
+      </div>
+
+      <form id="customForm" class="space-y-4">
+        <div>
+          <label for="inputRecipient" class="block text-xs text-amber-200/90 mb-1.5 tracking-wider">收件人（給）</label>
+          <input id="inputRecipient" type="text" maxlength="20" placeholder="例如：親愛的爸媽 / 好朋友小明"
+            class="w-full rounded-xl border border-amber-300/35 bg-red-950/70 px-3.5 py-2.5 text-sm text-[#FFF8E7] placeholder-amber-100/35 focus:border-amber-300 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputSender" class="block text-xs text-amber-200/90 mb-1.5 tracking-wider">寄件人（來自）</label>
+          <input id="inputSender" type="text" maxlength="20" placeholder="例如：你的好友 / 小美"
+            class="w-full rounded-xl border border-amber-300/35 bg-red-950/70 px-3.5 py-2.5 text-sm text-[#FFF8E7] placeholder-amber-100/35 focus:border-amber-300 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputMessage" class="block text-xs text-amber-200/90 mb-1.5 tracking-wider">自訂祝福語</label>
+          <textarea id="inputMessage" rows="3" maxlength="120" placeholder="寫下你的專屬新年祝福..."
+            class="w-full rounded-xl border border-amber-300/35 bg-red-950/70 px-3.5 py-2.5 text-sm text-[#FFF8E7] placeholder-amber-100/35 focus:border-amber-300 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="copyBlessingBtn" class="flex-1 rounded-xl border border-amber-300/45 bg-red-950/60 py-2.5 text-sm text-amber-100 hover:bg-red-900/70 cursor-pointer">
+            複製祝福語
+          </button>
+          <button type="submit" class="flex-1 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 py-2.5 text-sm font-bold text-[#5C0606] shadow-md hover:brightness-105 cursor-pointer">
+            套用至賀卡
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-amber-300 text-[#5C0606] px-4 py-2 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    已更新賀卡署名 ✨
+  </div>
+
+  <script>
+    /* ================================================================
+       資料區：8 組新年好運籤
+       ================================================================ */
+    const FORTUNES = [
+      {
+        rank: '大吉',
+        title: '財運亨通',
+        verse: '金羊踏雪報春來，滿堂富貴隨風開。',
+        tip: '正財偏財皆旺，收穫滿滿！'
+      },
+      {
+        rank: '上上籤',
+        title: '身體健康',
+        verse: '松柏常青精神爽，四季康泰笑聲揚。',
+        tip: '吃飽睡好、活力滿分一整年。'
+      },
+      {
+        rank: '大吉',
+        title: '貴人相助',
+        verse: '山水逢春花自開，善緣自有貴人來。',
+        tip: '關鍵時刻總有好幫手相挺！'
+      },
+      {
+        rank: '吉星高照',
+        title: '事業騰飛',
+        verse: '青雲直上風正好，萬里前程任君行。',
+        tip: '表現亮眼，升遷加薪可期。'
+      },
+      {
+        rank: '上吉',
+        title: '平安喜樂・闔家安康',
+        verse: '燈火可親歲月暖，人間至味是團圓。',
+        tip: '家人健康平安就是最大福氣。'
+      },
+      {
+        rank: '上上籤',
+        title: '心想事成・好運連連',
+        verse: '一帆風順迎新歲，萬事亨通笑語多。',
+        tip: '所求皆如願，好事接連報到！'
+      },
+      {
+        rank: '上吉',
+        title: '步步高升',
+        verse: '筆底生花意氣揚，學業事業創輝煌。',
+        tip: '穩步向前，實力被所有人看見。'
+      },
+      {
+        rank: '福星高照',
+        title: '笑口常開',
+        verse: '祥雲瑞氣繞門庭，每日歡喜迎春風。',
+        tip: '好心情就是最強的開運磁場！'
+      }
+    ];
+
+    /* ================================================================
+       Web Audio API 喜慶音效合成器（免外部音檔）
+       ================================================================ */
+    let audioCtx = null;
+    let soundEnabled = false;
+    let melodyTimer = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 喜慶鑼鼓聲
+    function playGong() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioContext();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(65, now + 0.9);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    // 鞭炮劈啪聲 / 煙火綻放聲
+    function playCrackleBurst(count = 6) {
+      if (!soundEnabled) return;
+      const ac = ensureAudioContext();
+      if (!ac) return;
+      for (let i = 0; i < count; i++) {
+        const delay = Math.random() * 0.45;
+        const start = ac.currentTime + delay;
+        const bufferSize = Math.floor(ac.sampleRate * 0.05);
+        const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let j = 0; j < bufferSize; j++) {
+          data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.28));
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buffer;
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.05);
+        src.connect(gain);
+        gain.connect(ac.destination);
+        src.start(start);
+      }
+    }
+
+    // 新春五聲音階喜氣旋律
+    function playPentatonicNote(freq, duration = 0.28, vol = 0.08) {
+      if (!soundEnabled) return;
+      const ac = ensureAudioContext();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function startIntroMelody() {
+      stopIntroMelody();
+      // C 大調五聲音階（喜氣洋洋）
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 523.25];
+      let step = 0;
+      melodyTimer = setInterval(() => {
+        if (!soundEnabled) return;
+        playPentatonicNote(notes[step % notes.length], 0.34, 0.075);
+        step++;
+      }, 420);
+    }
+
+    function stopIntroMelody() {
+      if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+    }
+
+    /* ================================================================
+       Canvas 特效系統：煙火、金幣/紙花、漂浮金粉、升空天燈
+       ================================================================ */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let cw = 0;
+    let ch = 0;
+    let particles = [];
+    let confetti = [];
+    let dust = [];
+    let lanterns = [];
+    let lastFortuneIndex = -1;
+    let cardIsVisible = false;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      canvas.style.width = cw + 'px';
+      canvas.style.height = ch + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initAmbient() {
+      dust = [];
+      const dustCount = Math.min(48, Math.floor((cw * ch) / 14000));
+      for (let i = 0; i < dustCount; i++) {
+        dust.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 2 + 0.8,
+          vy: Math.random() * 0.35 + 0.12,
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.65 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      lanterns = [];
+      const lanternCount = cw < 640 ? 5 : 8;
+      for (let i = 0; i < lanternCount; i++) {
+        lanterns.push(createLantern(true));
+      }
+    }
+
+    function createLantern(randomY = false) {
+      return {
+        x: Math.random() * cw,
+        y: randomY ? Math.random() * ch : ch + 40 + Math.random() * 60,
+        size: 24 + Math.random() * 28,
+        speed: 0.25 + Math.random() * 0.35,
+        swayAmp: 0.3 + Math.random() * 0.4,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.28
+      };
+    }
+
+    // 施放煙火
+    function spawnFirework(x, y, power = 1) {
+      const palettes = [
+        ['#FFD700', '#FFF1A8', '#FFB300'],
+        ['#FF5252', '#FFD700', '#FFF8E7'],
+        ['#FFA726', '#FFE082', '#FF6E40'],
+        ['#FFE66D', '#F7B731', '#FFFFFF']
+      ];
+      const colors = palettes[Math.floor(Math.random() * palettes.length)];
+      const count = Math.floor((34 + Math.random() * 20) * power);
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+        const speed = (1.6 + Math.random() * 3.8) * power;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.8 + Math.random() * 2.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          gravity: 0.045
+        });
+      }
+    }
+
+    // 噴發金幣與紅金紙花
+    function spawnBurstConfetti(originX, originY, amount = 65) {
+      const colors = ['#FFD700', '#FFE680', '#D4AF37', '#E53935', '#FF6F61', '#FFF8E7'];
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8.5;
+        const isCoin = Math.random() < 0.35;
+        confetti.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.2,
+          w: isCoin ? 9 : 6 + Math.random() * 5,
+          h: isCoin ? 9 : 3 + Math.random() * 4,
+          isCoin,
+          color: isCoin ? '#FFD700' : colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.006
+        });
+      }
+    }
+
+    function drawLantern(l, t) {
+      const x = l.x + Math.sin(t * 0.001 + l.phase) * 14 * l.swayAmp;
+      const y = l.y;
+      const s = l.size;
+
+      ctx.save();
+      ctx.globalAlpha = l.alpha;
+
+      // 柔和外光
+      const grad = ctx.createRadialGradient(x, y, s * 0.1, x, y, s * 1.6);
+      grad.addColorStop(0, 'rgba(255, 220, 120, 0.9)');
+      grad.addColorStop(0.5, 'rgba(255, 140, 40, 0.35)');
+      grad.addColorStop(1, 'rgba(255, 100, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, s * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 天燈本體
+      ctx.fillStyle = '#FFCF70';
+      ctx.beginPath();
+      ctx.moveTo(x - s * 0.45, y - s * 0.55);
+      ctx.quadraticCurveTo(x, y - s * 0.8, x + s * 0.45, y - s * 0.55);
+      ctx.lineTo(x + s * 0.32, y + s * 0.45);
+      ctx.lineTo(x - s * 0.32, y + s * 0.45);
+      ctx.closePath();
+      ctx.fill();
+
+      // 底部火光
+      ctx.fillStyle = '#FFF5D1';
+      ctx.beginPath();
+      ctx.arc(x, y + s * 0.38, s * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function animate(t) {
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 天燈
+      for (let i = 0; i < lanterns.length; i++) {
+        const l = lanterns[i];
+        l.y -= l.speed;
+        if (l.y < -50) {
+          lanterns[i] = createLantern(false);
+        }
+        drawLantern(l, t);
+      }
+
+      // 漂浮金粉
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        d.y += d.vy;
+        d.x += d.vx + Math.sin(t * 0.001 + d.phase) * 0.12;
+        if (d.y > ch + 10) {
+          d.y = -10;
+          d.x = Math.random() * cw;
+        }
+        const twinkle = 0.65 + 0.35 * Math.sin(t * 0.003 + d.phase);
+        ctx.save();
+        ctx.globalAlpha = d.alpha * twinkle;
+        ctx.fillStyle = '#FFE680';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 煙火粒子
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 金幣與紙花
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.16;
+        c.vx *= 0.99;
+        c.rotation += c.vRot;
+        c.alpha -= c.decay;
+
+        if (c.alpha <= 0 || c.y > ch + 30) {
+          confetti.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = c.alpha;
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rotation);
+        ctx.fillStyle = c.color;
+        if (c.isCoin) {
+          ctx.beginPath();
+          ctx.arc(0, 0, c.w * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#B8860B';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        } else {
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* ================================================================
+       互動邏輯
+       ================================================================ */
+    const revealScreen = document.getElementById('revealScreen');
+    const cardScreen = document.getElementById('cardScreen');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const fortuneGrid = document.getElementById('fortuneGrid');
+    const resetCardsBtn = document.getElementById('resetCardsBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const customizeBtn = document.getElementById('customizeBtn');
+    const customModal = document.getElementById('customModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const copyBlessingBtn = document.getElementById('copyBlessingBtn');
+    const customForm = document.getElementById('customForm');
+    const toast = document.getElementById('toast');
+
+    // 10 秒開場動畫元素
+    const introStage = document.getElementById('introStage');
+    const introProgressBar = document.getElementById('introProgressBar');
+    const introTimer = document.getElementById('introTimer');
+    const skipIntroBtn = document.getElementById('skipIntroBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundText = document.getElementById('soundText');
+    const replayIntroTopBtn = document.getElementById('replayIntroTopBtn');
+    const replayIntroMainBtn = document.getElementById('replayIntroMainBtn');
+    const scenes = [
+      document.getElementById('scene1'),
+      document.getElementById('scene2'),
+      document.getElementById('scene3'),
+      document.getElementById('scene4')
+    ];
+
+    let cardRecipient = '親愛的你';
+    let cardSender = '你的好友';
+    const displayMessage = document.getElementById('displayMessage');
+
+    const inputRecipient = document.getElementById('inputRecipient');
+    const inputSender = document.getElementById('inputSender');
+    const inputMessage = document.getElementById('inputMessage');
+
+    // 產生 8 張立體翻牌好運籤
+    function renderFortuneGrid() {
+      fortuneGrid.innerHTML = '';
+      FORTUNES.forEach((f, idx) => {
+        const card = document.createElement('div');
+        card.className = 'flip-card';
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face flip-back">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-200 to-amber-500 text-[#6b0a0a] flex items-center justify-center font-serif-tc font-black text-base shadow mb-1.5">
+                福
+              </div>
+              <span class="text-xs font-serif-tc font-bold text-amber-200 tracking-widest">好運籤 ${idx + 1}</span>
+              <span class="text-[10px] text-amber-100/70 mt-0.5">點擊翻牌</span>
+            </div>
+            <div class="flip-face flip-front">
+              <span class="inline-block rounded-full bg-[#8b0000] text-[#ffe680] text-[10px] font-bold px-2.5 py-0.5 tracking-widest mb-1">
+                ${f.rank}
+              </span>
+              <h4 class="font-serif-tc text-sm font-black text-[#7a0606]">${f.title}</h4>
+              <p class="text-[10px] text-[#8b2323] mt-1 leading-snug">「${f.verse}」</p>
+              <p class="text-[10px] text-[#6b0a0a]/80 mt-1">${f.tip}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          const isOpening = !card.classList.contains('flipped');
+          card.classList.toggle('flipped');
+          if (isOpening) {
+            const rect = card.getBoundingClientRect();
+            spawnBurstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+            playPentatonicNote(783.99, 0.25, 0.08);
+          }
+        });
+        fortuneGrid.appendChild(card);
+      });
+    }
+
+    resetCardsBtn.addEventListener('click', () => {
+      document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+    });
+
+    /* ================================================================
+       10 秒電影級開場動畫控制器
+       ================================================================ */
+    const INTRO_DURATION = 10000;
+    let introInterval = null;
+    let introStartTime = 0;
+    let currentSceneIdx = -1;
+
+    function setActiveScene(idx) {
+      if (idx === currentSceneIdx) return;
+      currentSceneIdx = idx;
+      scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+
+      if (idx === 0) {
+        // 序幕：點亮與微光
+        playGong();
+        spawnFirework(cw * 0.5, ch * 0.35, 0.7);
+      } else if (idx === 1) {
+        // 高潮：萬發煙火與天燈
+        playCrackleBurst(10);
+        spawnFirework(cw * 0.25, ch * 0.3, 1.1);
+        setTimeout(() => spawnFirework(cw * 0.75, ch * 0.28, 1.15), 280);
+        setTimeout(() => spawnFirework(cw * 0.5, ch * 0.2, 1.25), 600);
+        setTimeout(() => spawnFirework(cw * 0.32, ch * 0.42, 0.95), 950);
+      } else if (idx === 2) {
+        // 祝福：舞獅金幣雨
+        playGong();
+        spawnBurstConfetti(cw * 0.5, ch * 0.15, 70);
+        setTimeout(() => spawnBurstConfetti(cw * 0.25, ch * 0.25, 45), 400);
+        setTimeout(() => spawnBurstConfetti(cw * 0.75, ch * 0.25, 45), 650);
+      } else if (idx === 3) {
+        // 轉場：金光開啟驚喜
+        playCrackleBurst(5);
+        spawnFirework(cw * 0.5, ch * 0.45, 1.1);
+      }
+    }
+
+    function finishIntro() {
+      if (introInterval) {
+        clearInterval(introInterval);
+        introInterval = null;
+      }
+      stopIntroMelody();
+      introStage.classList.add('intro-fade-out');
+      setTimeout(() => {
+        introStage.classList.add('hidden');
+      }, 850);
+    }
+
+    function startIntro() {
+      if (introInterval) clearInterval(introInterval);
+      currentSceneIdx = -1;
+      introStartTime = performance.now();
+      introStage.classList.remove('hidden', 'intro-fade-out');
+      introProgressBar.style.width = '0%';
+      introTimer.textContent = '00 / 10s';
+      setActiveScene(0);
+      if (soundEnabled) startIntroMelody();
+
+      introInterval = setInterval(() => {
+        const elapsed = performance.now() - introStartTime;
+        const clamped = Math.min(elapsed, INTRO_DURATION);
+        const pct = (clamped / INTRO_DURATION) * 100;
+        introProgressBar.style.width = pct.toFixed(1) + '%';
+        introTimer.textContent = String(Math.floor(clamped / 1000)).padStart(2, '0') + ' / 10s';
+
+        if (elapsed < 2500) setActiveScene(0);
+        else if (elapsed < 5500) setActiveScene(1);
+        else if (elapsed < 8000) setActiveScene(2);
+        else if (elapsed < 10000) setActiveScene(3);
+        else finishIntro();
+      }, 80);
+    }
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        ensureAudioContext();
+        soundIcon.textContent = '🔊';
+        soundText.textContent = '音效已開啟';
+        playGong();
+        startIntroMelody();
+      } else {
+        soundIcon.textContent = '🔇';
+        soundText.textContent = '點擊開啟音效';
+        stopIntroMelody();
+      }
+    });
+
+    skipIntroBtn.addEventListener('click', finishIntro);
+    replayIntroTopBtn.addEventListener('click', startIntro);
+    replayIntroMainBtn.addEventListener('click', startIntro);
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    // 開啟紅包
+    openEnvelopeBtn.addEventListener('click', () => {
+      const rect = openEnvelopeBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      playGong();
+      playCrackleBurst(8);
+
+      // 連續煙火與金幣噴發
+      spawnBurstConfetti(cx, cy, 80);
+      spawnFirework(cx, cy - 40, 1.3);
+      setTimeout(() => spawnFirework(cw * 0.25, ch * 0.28, 1.0), 180);
+      setTimeout(() => spawnFirework(cw * 0.76, ch * 0.24, 1.05), 340);
+      setTimeout(() => spawnFirework(cw * 0.5, ch * 0.18, 1.15), 520);
+
+      revealScreen.classList.add('reveal-exit');
+      setTimeout(() => {
+        revealScreen.classList.add('hidden');
+        cardScreen.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          cardScreen.classList.add('show');
+          cardIsVisible = true;
+        });
+      }, 480);
+    });
+
+    // 點擊空白處放煙火
+    document.addEventListener('click', (e) => {
+      if (!cardIsVisible) return;
+      if (e.target.closest('button') || e.target.closest('.flip-card') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('#customModal > div')) {
+        return;
+      }
+      spawnFirework(e.clientX, e.clientY, 1.0);
+    });
+
+    // 再看一次驚喜
+    replayBtn.addEventListener('click', () => {
+      cardIsVisible = false;
+      cardScreen.classList.remove('show');
+      setTimeout(() => {
+        cardScreen.classList.add('hidden');
+        revealScreen.classList.remove('hidden', 'reveal-exit');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 300);
+    });
+
+    // 開啟客製化彈窗
+    function openModal() {
+      inputRecipient.value = cardRecipient;
+      inputSender.value = cardSender;
+      inputMessage.value = displayMessage.textContent.trim();
+      customModal.classList.remove('hidden');
+      customModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      customModal.classList.add('hidden');
+      customModal.classList.remove('flex');
+    }
+
+    customizeBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    customModal.addEventListener('click', (e) => {
+      if (e.target === customModal) closeModal();
+    });
+
+    // 複製祝福語方便分享 LINE
+    copyBlessingBtn.addEventListener('click', () => {
+      const r = inputRecipient.value.trim() || cardRecipient;
+      const s = inputSender.value.trim() || cardSender;
+      const m = inputMessage.value.trim() || displayMessage.textContent.trim();
+      const text = `🧧 2027 農曆新年快樂｜金羊賀歲\n\n給 ${r}：\n${m}\n\n來自：${s}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製祝福語，可直接貼上分享至 LINE ✨');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(ta);
+    });
+
+    // 套用客製化署名
+    customForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newRecipient = inputRecipient.value.trim() || '親愛的你';
+      const newSender = inputSender.value.trim() || '你的好友';
+      const newMessage = inputMessage.value.trim();
+
+      cardRecipient = newRecipient;
+      cardSender = newSender;
+      if (newMessage) {
+        displayMessage.textContent = newMessage;
+      }
+
+      closeModal();
+      showToast('已更新賀卡署名 ✨');
+      spawnFirework(cw * 0.5, ch * 0.25, 0.9);
+    });
+
+    // 啟動
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initAmbient();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initAmbient();
+      renderFortuneGrid();
+      requestAnimationFrame(animate);
+      startIntro();
+    });
+  </script>
+</body>
+</html>
