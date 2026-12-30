@@ -1004,6 +1004,22 @@
     playVideo();
   });
 
+  // 預先下載第二段（v-01），避免 v-00 → v-01 切換時黑屏過久
+  (function preloadNextIntro() {
+    try {
+      var pre = document.createElement("video");
+      pre.src = introSrcs[1];
+      pre.preload = "auto";
+      pre.muted = true;
+      pre.setAttribute("playsinline", "");
+      pre.setAttribute("webkit-playsinline", "");
+      pre.setAttribute("aria-hidden", "true");
+      pre.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none";
+      document.body.appendChild(pre);
+      pre.load();
+    } catch (e) {}
+  })();
+
   // 開場：先播第一段（v-00）
   playCurrent();
 
